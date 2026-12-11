@@ -205,6 +205,58 @@
     .step-art img { width: 3.5rem; }
     .steps p { max-width: 33ch; margin-top: .5rem; color: var(--muted); }
 
+    .tile-guide {
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid #e8cea9;
+      background: #ffedd2;
+    }
+
+    .tile-guide p { max-width: 65ch; margin-top: .65rem; color: var(--muted); }
+
+    .dish-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      gap: .75rem;
+      margin: 1.5rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dish-gallery li, .special-tile {
+      border: 1px solid #e8cea9;
+      border-radius: 1rem;
+      background: var(--cream);
+    }
+
+    .dish-gallery li {
+      padding: .75rem .5rem;
+      text-align: center;
+      font-weight: 750;
+    }
+
+    .dish-gallery img {
+      width: min(100%, 6.5rem);
+      margin: 0 auto .35rem;
+    }
+
+    .special-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .special-tile {
+      display: grid;
+      grid-template-columns: clamp(3.5rem, 10vw, 6rem) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(.65rem, 2vw, 1rem);
+      padding: clamp(.75rem, 2vw, 1.25rem);
+    }
+
+    .special-tile p { margin-top: .4rem; }
+    .special-tile-danger { border-color: #dba595; background: #fff1ec; }
+    .special-tile-danger h3 { color: var(--red-dark); }
+
     .showcase {
       padding-block: clamp(3.5rem, 7vw, 6.5rem);
       border-top: 4px solid #d8a463;
@@ -282,6 +334,7 @@
       }
       .step-art { width: 3.5rem; height: 3.5rem; margin-bottom: 0; }
       .step-art img { width: 2.65rem; }
+      .special-tiles { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 30rem) {
@@ -308,6 +361,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <ul>
           <li><a href="#how-to-play">How to play</a></li>
+          <li><a href="#dishes">Dishes</a></li>
           <li><a href="#screenshots">Screenshots</a></li>
           <li><a href="#support">Support</a></li>
         </ul>
@@ -358,6 +412,38 @@
           </div>
         </li>
       </ol>
+    </section>
+
+    <section class="tile-guide" id="dishes" aria-labelledby="dishes-title">
+      <div class="wrap">
+        <h2 id="dishes-title">Dishes on the conveyor</h2>
+        <p>Fill the conveyor with matching dishes from the level’s orders to serve them. Each serving counts toward the order. Complete all orders to clear the level.</p>
+        <ul class="dish-gallery" role="list">
+          <li><img src="./assets/dishes/ramen.png" width="160" height="160" alt="" loading="lazy">Ramen</li>
+          <li><img src="./assets/dishes/sushi.png" width="160" height="160" alt="" loading="lazy">Sushi</li>
+          <li><img src="./assets/dishes/lasagna.png" width="160" height="160" alt="" loading="lazy">Lasagna</li>
+          <li><img src="./assets/dishes/pancakes.png" width="160" height="160" alt="" loading="lazy">Pancakes</li>
+          <li><img src="./assets/dishes/takoyaki.png" width="160" height="160" alt="" loading="lazy">Takoyaki</li>
+          <li><img src="./assets/dishes/blueberry-pudding.png" width="160" height="160" alt="" loading="lazy">Blueberry pudding</li>
+          <li><img src="./assets/dishes/croissants.png" width="160" height="160" alt="" loading="lazy">Croissants</li>
+        </ul>
+        <div class="special-tiles">
+          <div class="special-tile">
+            <img src="./assets/dishes/empty-plate.png" width="160" height="160" alt="" loading="lazy">
+            <div>
+              <h3>Empty plates</h3>
+              <p>Some baskets hide an empty plate. It takes up a spot and can push a dish you need off the belt. Keep picking dishes to shift the plate off and make room for a match.</p>
+            </div>
+          </div>
+          <div class="special-tile special-tile-danger">
+            <img src="./assets/dishes/spoiled-dish.png" width="160" height="160" alt="" loading="lazy">
+            <div>
+              <h3>Spoiled dishes</h3>
+              <p>If spoiled dishes fill every slot on the conveyor, you lose the level. Remember which baskets hide spoiled dishes so you can avoid matching them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="showcase" id="screenshots" aria-labelledby="screenshots-title">
