@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pick, Shift, Serve! | A Kitchen Puzzle Game</title>
-  <meta name="description" content="Open bamboo baskets, line up matching dishes on a moving conveyor, and serve every order before time runs out in Pick, Shift, Serve!">
+  <meta name="description" content="Open bamboo baskets, match dishes on a moving conveyor, and serve the portions needed to complete each order in Pick, Shift, Serve!">
   <link rel="icon" href="./assets/game-icon.webp" type="image/webp">
   <style>
     :root {
@@ -222,7 +222,7 @@
       list-style: none;
     }
 
-    .dish-gallery li, .special-tile {
+    .dish-gallery li {
       border: 1px solid #e8cea9;
       border-radius: 1rem;
       background: var(--cream);
@@ -238,24 +238,6 @@
       width: min(100%, 6.5rem);
       margin: 0 auto .35rem;
     }
-
-    .special-tiles {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
-    }
-
-    .special-tile {
-      display: grid;
-      grid-template-columns: clamp(3.5rem, 10vw, 6rem) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(.65rem, 2vw, 1rem);
-      padding: clamp(.75rem, 2vw, 1.25rem);
-    }
-
-    .special-tile p { margin-top: .4rem; }
-    .special-tile-danger { border-color: #dba595; background: #fff1ec; }
-    .special-tile-danger h3 { color: var(--red-dark); }
 
     .showcase {
       padding-block: clamp(3.5rem, 7vw, 6.5rem);
@@ -281,13 +263,12 @@
     .features dt { color: #ffda9c; font-size: 1.06rem; font-weight: 750; }
     .features dd { max-width: 30ch; margin: .18rem 0 0; color: var(--teal-light); }
 
-    .screenshots {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(.8rem, 2.5vw, 1.6rem);
+    .level-screenshot {
+      width: min(100%, 20rem);
+      justify-self: center;
     }
 
-    .screenshots img {
+    .level-screenshot img {
       width: 100%;
       padding: .28rem;
       border: 1px solid #a28255;
@@ -296,7 +277,7 @@
       box-shadow: 0 .65rem 1.6rem #061f24a6;
     }
 
-    .screenshots figcaption {
+    .level-screenshot figcaption {
       margin-top: .65rem;
       color: var(--teal-light);
       font-size: .92rem;
@@ -334,23 +315,13 @@
       }
       .step-art { width: 3.5rem; height: 3.5rem; margin-bottom: 0; }
       .step-art img { width: 2.65rem; }
-      .special-tiles { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 30rem) {
-      .screenshots {
-        width: min(100%, 20rem);
-        margin-inline: auto;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
     }
 
     @media (max-width: 26rem) {
       .header-inner { justify-content: center; gap: .2rem; }
       .site-nav ul { justify-content: center; }
       .features { grid-template-columns: 1fr; }
-      .screenshots figcaption { font-size: .85rem; }
+      .level-screenshot figcaption { font-size: .85rem; }
     }
   </style>
 </head>
@@ -362,7 +333,7 @@
         <ul>
           <li><a href="#how-to-play">How to play</a></li>
           <li><a href="#dishes">Dishes</a></li>
-          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#screenshots">Inside the game</a></li>
           <li><a href="#support">Support</a></li>
         </ul>
       </nav>
@@ -375,7 +346,7 @@
         <div>
           <h1 id="game-title"><img src="./assets/game-logo.webp" width="705" height="512" alt="Pick, Shift, Serve!"></h1>
           <p class="hero-tagline"><span>Match dishes.</span> <span>Beat the clock.</span></p>
-          <p class="hero-description">Open bamboo baskets and match dishes on a moving conveyor in this kitchen puzzle game.</p>
+          <p class="hero-description">Open bamboo baskets and match dishes on a moving conveyor to fill your kitchen orders.</p>
           <a class="action" href="https://play.google.com/store/apps/details?id=com.roundfoxgames.pickshiftserve">
             <img src="./assets/game-icon.webp" width="128" height="128" alt="">
             View on Google Play <span aria-hidden="true">↗</span>
@@ -408,7 +379,7 @@
           <div class="step-art"><img src="./assets/ramen-dish.webp" width="112" height="112" alt="" loading="lazy"></div>
           <div>
             <h3>Serve a match</h3>
-            <p>Fill the belt with identical dishes to serve a set. Complete every goal to clear the level.</p>
+            <p>Fill the belt with identical dishes to serve them together. The number beside each order shows how many portions you still need. Complete every order before time runs out.</p>
           </div>
         </li>
       </ol>
@@ -417,7 +388,6 @@
     <section class="tile-guide" id="dishes" aria-labelledby="dishes-title">
       <div class="wrap">
         <h2 id="dishes-title">Dishes on the conveyor</h2>
-        <p>Fill the conveyor with matching dishes from the level’s orders to serve them. Each serving counts toward the order. Complete all orders to clear the level.</p>
         <ul class="dish-gallery" role="list">
           <li><img src="./assets/dishes/ramen.png" width="160" height="160" alt="" loading="lazy">Ramen</li>
           <li><img src="./assets/dishes/sushi.png" width="160" height="160" alt="" loading="lazy">Sushi</li>
@@ -427,22 +397,6 @@
           <li><img src="./assets/dishes/blueberry-pudding.png" width="160" height="160" alt="" loading="lazy">Blueberry pudding</li>
           <li><img src="./assets/dishes/croissants.png" width="160" height="160" alt="" loading="lazy">Croissants</li>
         </ul>
-        <div class="special-tiles">
-          <div class="special-tile">
-            <img src="./assets/dishes/empty-plate.png" width="160" height="160" alt="" loading="lazy">
-            <div>
-              <h3>Empty plates</h3>
-              <p>Some baskets hide an empty plate. It takes up a spot and can push a dish you need off the belt. Keep picking dishes to shift the plate off and make room for a match.</p>
-            </div>
-          </div>
-          <div class="special-tile special-tile-danger">
-            <img src="./assets/dishes/spoiled-dish.png" width="160" height="160" alt="" loading="lazy">
-            <div>
-              <h3>Spoiled dishes</h3>
-              <p>If spoiled dishes fill every slot on the conveyor, you lose the level. Remember which baskets hide spoiled dishes so you can avoid matching them.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -452,12 +406,12 @@
           <h2 id="screenshots-title">Inside the game</h2>
           <dl class="features">
             <div>
-              <dt>New levels over time</dt>
-              <dd>Play through different basket layouts and order goals, with more levels coming in future updates.</dd>
+              <dt>Orders that take more than one match</dt>
+              <dd>With two spots on the belt, an order for four portions takes two matches. The first pair brings the count down to two.</dd>
             </div>
             <div>
-              <dt>Orders on the clock</dt>
-              <dd>Match the dishes shown at the top of the screen before the timer runs out.</dd>
+              <dt>Optional dishes</dt>
+              <dd>Some baskets hold dishes outside your orders. You can match them to clear their baskets or leave them on the board.</dd>
             </div>
             <div>
               <dt>Different belt sizes</dt>
@@ -465,16 +419,10 @@
             </div>
           </dl>
         </div>
-        <div class="screenshots">
-          <figure>
-            <img src="./assets/gameplay.webp" width="800" height="1033" alt="A level with order goals, a three-slot conveyor, bamboo baskets on a blue grid, and a countdown timer." loading="lazy">
-            <figcaption>A level in progress</figcaption>
-          </figure>
-          <figure>
-            <img src="./assets/main-menu.webp" width="800" height="1033" alt="The main menu with the rabbit chef, the game logo, and a button to start Level 6." loading="lazy">
-            <figcaption>Main menu</figcaption>
-          </figure>
-        </div>
+        <figure class="level-screenshot">
+          <img src="./assets/gameplay-level-7.png" width="810" height="1440" alt="One open basket and seven closed baskets, with ramen on the conveyor and both orders at four portions." loading="lazy">
+          <figcaption>Level 7 after opening the first basket</figcaption>
+        </figure>
       </div>
     </section>
   </main>
